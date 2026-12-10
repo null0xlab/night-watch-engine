@@ -1,0 +1,24 @@
+.env
+**/.env
+api\ key.txt
+**/api\ key.txt
+*key*.txt
+*.key
+*.pem
+*.secret
+*.token
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+**/.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.py[cod]
+.cache/
+**/.cache/
+cache/
+**/cache/
+*.log
