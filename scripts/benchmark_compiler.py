@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from compiler.compiler import RuleCompiler, load_local_env, outcome_from_text
 
 
-DEFAULT_MODELS = "google/gemini-3.5-flash-lite,qwen/qwen3.6-flash,openai/gpt-oss-20b"
+DEFAULT_MODELS = "openai/gpt-oss-20b,qwen/qwen3.6-flash,google/gemini-2.5-flash-lite"
 
 
 def normalize(value: Any) -> Any:

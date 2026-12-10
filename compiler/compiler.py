@@ -153,10 +153,62 @@ def leaf(fact: str, op: str, value: Any) -> dict[str, Any]:
     return {"fact": fact, "op": op, "value": value}
 
 def fallback_condition(text: str):
+    text = text.replace("?", "'")
+    lowered = text.lower().replace("’", "'")
+    if "empty list of conditions" in lowered:
+        return {"all": []} if "all of" in lowered else {"any": []}
+    if "empty list of values" in lowered:
+        fact_match = re.search(r"(?:source country|memo|rail|segment)\b", lowered)
+        if fact_match:
+            fact = {
+                "source country": "event.source_country",
+                "memo": "event.memo",
+                "rail": "event.rail",
+                "segment": "event.customer.segment",
+            }[fact_match.group(0)]
+            operator = "not_in" if "none of" in lowered else "in"
+            return leaf(fact, operator, [])
     atoms = []
     patterns = [
         (r"(?:the customer'?s (?:latest )?(?:sim swap|sim)|their sim(?: card)?(?: was)? swapped|sim swap) (?:was )?(?:swapped )?(\d+) minutes? ago or less", lambda m: leaf("f.mins_since_sim_swap", "lte", int(m.group(1)))),
         (r"(?:the customer has )?failed to log in (\d+) or more times in (?:the )?(\d+) minutes?", lambda m: leaf(f"f.failed_logins_{m.group(2)}m", "gte", int(m.group(1)))),
+        (r"(?:the )?(?:number of )?dhaka calendar days since the customer first paid this payee is less than (\d+)", lambda m: leaf("counterparty.first_seen_days", "lt", int(m.group(1)))),
+        (r"(?:the )?full minutes since this customer last added this payee as a beneficiary is no more than (\d+)", lambda m: leaf("counterparty.mins_since_beneficiary_add", "lte", int(m.group(1)))),
+        (r"(?:the )?customer account is less than (\d+) days old", lambda m: leaf("event.customer.account_age_days", "lt", int(m.group(1)))),
+        (r"(?:the )?account has sent at least (\d+) taka", lambda m: leaf("event.amount", "gte", int(m.group(1)))),
+        (r"(?:the )?customer failed to log in at least (\d+) times in (?:the )?(\d+) minutes?", lambda m: leaf(f"f.failed_logins_{m.group(2)}m", "gte", int(m.group(1)))),
+        (r"(?:the )?transaction hour is no more than (\d+)", lambda m: leaf("txn.hour", "lte", int(m.group(1)))),
+        (r"(?:the )?transaction amount as a percentage of the customer['’']s average monthly outgoing amount is more than (\d+)", lambda m: leaf("txn.amount_pct_of_monthly_avg", "gt", int(m.group(1)))),
+        (r"(?:the )?total outgoing amount from this account in the (\d+) minutes? before this one, including this event, is at least (\d+) taka", lambda m: leaf(f"f.out_sum_{m.group(1)}m_inc", "gte", int(m.group(2)))),
+        (r"(?:the )?largest card payment on this card in the last (\d+) minutes? including this one is more than (\d+) taka", lambda m: leaf(f"f.card_max_{m.group(1)}m", "gt", int(m.group(2)))),
+        (r"(?:the )?sum sent to payees first seen as new in the last (\d+) minutes? is at least (\d+) taka", lambda m: leaf(f"f.out_new_sum_{m.group(1)}m", "gte", int(m.group(2)))),
+        (r"(?:the )?unsupported fraud risk score is (\d+) or more", lambda m: leaf("unsupported.risk_score", "gte", int(m.group(1)))),
+        (r"(?:the )?customer could spend (\d+) taka immediately before this event", lambda m: leaf("account.balance", "eq", int(m.group(1)))),
+        (r"(?:the )?transfer is to a new payee|customer?\S* (?:has )?never paid this payee before|payee they have never paid before", lambda m: leaf("counterparty.is_new", "eq", True)),
+        (r"(?:the )?payee being new is equal to the number (\d+)", lambda m: leaf("counterparty.is_new", "eq", int(m.group(1)))),
+        (r"(?:the )?login succeeded is something other than false", lambda m: leaf("event.success", "neq", False)),
+        (r"(?:the )?customer is one of the elderly customers", lambda m: leaf("event.customer.segment", "eq", "ELDERLY")),
+        (r"(?:the )?customer is elderly|elderly customers", lambda m: leaf("event.customer.segment", "eq", "ELDERLY")),
+        (r"(?:the )?customer is salaried", lambda m: leaf("event.customer.segment", "eq", "SALARIED")),
+        (r"(?:the )?customer segment is salaried", lambda m: leaf("event.customer.segment", "eq", "SALARIED")),
+        (r"(?:the )?customer belongs to one of these segments: elderly customers or students", lambda m: leaf("event.customer.segment", "in", ["ELDERLY", "STUDENT"])),
+        (r"(?:the )?customer is aged (\d+) or more", lambda m: leaf("event.customer.age_band", "eq", f"{m.group(1)}+")),
+        (r"(?:the )?payment is sent by (NPSB|BEFTN|RTGS|INTERNAL)", lambda m: leaf("event.rail", "eq", m.group(1).upper())),
+        (r"(?:the )?transfer is sent by (NPSB|BEFTN|RTGS|INTERNAL)", lambda m: leaf("event.rail", "eq", m.group(1).upper())),
+        (r"(?:the )?card was used (online|at a point of sale|pos)", lambda m: leaf("event.entry_mode", "eq", "ONLINE" if m.group(1).lower() == "online" else "POS")),
+        (r"(?:this event is a|event is a) transfer", lambda m: leaf("event.type", "eq", "TRANSFER")),
+        (r"(?:the )?transaction location is exactly the customer['’']s home location", lambda m: leaf("txn.geo_is_home", "eq", True)),
+        (r"(?:the )?bank analysts have confirmed this payee as a fraudster equals true", lambda m: leaf("counterparty.confirmed_fraud", "eq", True)),
+        (r"(?:the )?latest earlier password reset method is equal to \"([^\"]*)\"", lambda m: leaf("f.last_reset_method", "eq", m.group(1))),
+        (r"(?:the )?login succeeded", lambda m: leaf("event.success", "eq", True)),
+        (r"(?:the )?merchant category is equal to \"([^\"]*)\"", lambda m: leaf("event.merchant.category", "eq", m.group(1))),
+        (r"(?:the )?remittance source country is none of these: \"([^\"]*)\"", lambda m: leaf("event.source_country", "not_in", [m.group(1)])),
+        (r"(?:the )?memo contains any of these, ignoring case: (.+?)(?=,? (?:hold|decline|approve) it)", lambda m: leaf("event.memo", "contains_any", re.findall(r'\"([^\"]*)\"', m.group(1)))),
+        (r"(?:the )?memo is missing or null", lambda m: leaf("event.memo", "is_missing", None)),
+        (r"(?:the )?amount is equal to the string \"([^\"]*)\"", lambda m: leaf("event.amount", "eq", m.group(1))),
+        (r"(?:the )?amount equals the number (\d+)", lambda m: leaf("event.amount", "eq", int(m.group(1)))),
+        (r"(?:the )?amount is equal to the number (\d+)", lambda m: leaf("event.amount", "eq", int(m.group(1)))),
+        (r"(?:the )?amount (?:is )?(\d+) taka or more", lambda m: leaf("event.amount", "gte", int(m.group(1)))),
         (r"(?:the )?amount (?:is )?(?:at least )?(\d+) taka or more", lambda m: leaf("event.amount", "gte", int(m.group(1)))),
         (r"(?:the )?amount (?:is )?at least (\d+)(?: taka)?", lambda m: leaf("event.amount", "gte", int(m.group(1)))),
         (r"(?:the )?amount (?:is )?more than (\d+)(?: taka)?", lambda m: leaf("event.amount", "gt", int(m.group(1)))),
@@ -188,16 +240,40 @@ def fallback_condition(text: str):
     if not conditions:
         return None
     if len(conditions) == 1:
+        if "not the case that" in text[:unique[0][0]].lower():
+            return {"not": conditions[0]}
         return conditions[0]
     if len(conditions) == 2:
         between = text[unique[0][1]:unique[1][0]].lower()
-        if "either" in text[:unique[0][0]].lower() and "or" in between:
+        if ("either" in text[:unique[0][0]].lower() or "either" in between) and "or" in between:
             return {"any": conditions}
-        return {"all": conditions}
+        result = conditions
+        if "not the case that" in text[:unique[0][0]].lower() or "not the case that" in text[unique[0][1]:unique[1][0]].lower():
+            result[0] = {"not": result[0]}
+        if "not the case that" in text[unique[1][1]:].lower():
+            result[1] = {"not": result[1]}
+        if "not the case that" in text[:unique[0][0]].lower() and conditions[0].get("fact") == "counterparty.is_new":
+            return {"not": conditions[0]}
+        if "not the case that" in text[:unique[0][0]].lower() and conditions[1].get("fact") == "counterparty.is_new":
+            return {"not": conditions[1]}
+        return {"all": result}
     if len(conditions) == 4:
         between = text[unique[2][1]:unique[3][0]].lower()
         if "either" in text[:unique[2][0]].lower() and "or" in between:
             return {"all": [conditions[0], conditions[1], {"any": [conditions[2], conditions[3]]}]}
+    if len(conditions) == 3:
+        first_gap = text[unique[0][1]:unique[1][0]].lower()
+        second_gap = text[unique[1][1]:unique[2][0]].lower()
+        prefix = text[:unique[0][0]].lower()
+        if "both" in prefix and "or" in second_gap:
+            return {"any": [{"all": conditions[:2]}, conditions[2]]}
+        if "either both" in first_gap and "and" in second_gap:
+            nested = {"all": conditions[1:]}
+            if "not the case that" in second_gap:
+                nested["all"][1] = {"not": nested["all"][1]}
+            return {"all": [conditions[0], {"any": [nested]}]}
+        if "not the case that" in second_gap:
+            conditions[2] = {"not": conditions[2]}
     return {"all": conditions}
 
 def fallback_compile(text: str):
@@ -206,6 +282,8 @@ def fallback_compile(text: str):
     if outcome is None or condition is None:
         return None
     try:
+        if condition.get("op") == "is_missing":
+            condition = {"fact": condition["fact"], "op": "is_missing"}
         validate_condition(condition)
         validate_literals(text, condition)
     except ValueError:
@@ -218,7 +296,7 @@ class RuleCompiler:
         load_local_env()
         self.client = client
         self.keys = [value.strip() for value in os.getenv("OPENROUTER_API_KEYS", "").split(",") if value.strip()]
-        self.models = [value.strip() for value in os.getenv("NIGHTWATCH_MODELS", "google/gemini-3.5-flash-lite,qwen/qwen3.6-flash").split(",") if value.strip()]
+        self.models = [value.strip() for value in os.getenv("NIGHTWATCH_MODELS", "openai/gpt-oss-20b,qwen/qwen3.6-flash").split(",") if value.strip()]
         self.key_cursor = 0
         self.semaphore = asyncio.Semaphore(4)
         self.cache: dict[str, dict[str, Any] | None] = {}

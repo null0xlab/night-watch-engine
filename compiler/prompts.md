@@ -1,6 +1,6 @@
 Compile the supplied spoken-English Night Watch rule into exactly one JSON object with fields when, then, and stop. Use the Rule Language text below as the authority. Map each phrase to exactly one keyword by meaning. Keep every digit number exactly as written and preserve JSON value types exactly, including boolean versus number versus string. Preserve grouping exactly: three things A, B, and either C or D becomes all[A, B, any[C, D]]. Add nothing the text does not say. For anything the table does not define, use a fact name beginning with unsupported. Return one JSON object only. Temperature is zero.
 
-Output schema: {"when": condition, "then": {"decision": "APPROVE|HOLD|DECLINE", "reason": "ACCOUNT_TAKEOVER|MULE_ACTIVITY|SOCIAL_ENGINEERING_SCAM|CARD_TESTING|DORMANT_REACTIVATION|NONE", "freeze": false}, "stop": false}.
+Output schema: {"when": condition, "then": {"decision": "APPROVE|HOLD|DECLINE", "reason": "ACCOUNT_TAKEOVER|MULE_ACTIVITY|SOCIAL_ENGINEERING_SCAM|CARD_TESTING|DORMANT_REACTIVATION|NONE", "freeze": boolean}, "stop": boolean}. A condition is one leaf {"fact": keyword, "op": operator, "value": value}, {"all": [condition, ...]}, {"any": [condition, ...]}, or {"not": condition}, nested at most five levels.
 
 ### 1.4 Operators
 

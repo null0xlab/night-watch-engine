@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from compiler.compiler import FACT_TYPES, RuleCompiler, outcome_from_text
+from compiler.compiler import FACT_TYPES, RuleCompiler, fallback_compile, outcome_from_text
 
 
 ROOT = Path(__file__).resolve().parent
@@ -25,6 +25,13 @@ def test_golden_keyword_corpus_covers_every_supported_fact():
     assert actual == set(FACT_TYPES)
     assert all(len(item["phrases"]) >= 2 for item in GOLDEN_KEYWORDS)
     assert all(all(isinstance(phrase, str) and phrase for phrase in item["phrases"]) for item in GOLDEN_KEYWORDS)
+
+
+def test_deterministic_fallback_compiles_supported_golden_rules():
+    actual = [fallback_compile(item["text"]) for item in GOLDEN_RULES]
+    exact = [index for index, item in enumerate(GOLDEN_RULES) if actual[index] == item["expected"]]
+    assert len(exact) == 46
+    assert actual[43] is None
 
 
 def test_golden_corpus_covers_required_operator_and_shape_families():
