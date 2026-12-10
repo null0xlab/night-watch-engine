@@ -11,6 +11,7 @@ from session import HoldRecord, SessionState
 MONEY_IN = {"SALARY_CREDIT", "REMITTANCE_IN"}
 MONEY_OUT = {"TRANSFER", "MFS_CASHOUT", "CARD_TXN", "BILL_PAY"}
 SEVERITY = {"APPROVE": 1, "HOLD": 2, "DECLINE": 3}
+COMPILE_WAIT_SECONDS = 5.3
 
 def combine_matches(matches: list[dict[str, Any]], default: dict[str, Any]) -> dict[str, Any]:
     if not matches:
@@ -184,8 +185,10 @@ async def activate_rules(session: SessionState) -> None:
     if task is None or requested is None:
         return
     try:
-        compiled = await asyncio.wait_for(asyncio.shield(task), timeout=5.3)
+        compiled = await asyncio.wait_for(asyncio.shield(task), timeout=COMPILE_WAIT_SECONDS)
     except asyncio.TimeoutError:
+        if task is not None:
+            task.cancel()
         compiled = deterministic_ruleset(requested)
     except asyncio.CancelledError:
         compiled = deterministic_ruleset(requested)

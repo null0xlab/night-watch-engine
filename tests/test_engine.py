@@ -1,6 +1,6 @@
 import asyncio
 
-from engine import combine_matches, process_event
+from engine import activate_rules, combine_matches, process_event
 from session import SessionState
 
 class EmptyCompiler:
@@ -142,3 +142,32 @@ def test_fraud_verdict_marks_approved_transfer_payee_and_confirmed_fraud_is_rule
     result = asyncio.run(process_event(session, next_transfer, EmptyCompiler()))
     assert result["decision"] == "DECLINE"
     assert result["facts"]["counterparty.confirmed_fraud"] is True
+
+
+def test_compile_timeout_cancels_llm_and_freezes_deterministic_fallback(monkeypatch):
+    import engine
+
+    class SlowCompiler:
+        async def compile_ruleset(self, ruleset):
+            await asyncio.sleep(1)
+            return []
+
+    text = "If the amount is more than 999999 Taka, decline it as card testing, and keep checking the rest."
+    ruleset = {
+        "version": "v2",
+        "default": {"decision": "APPROVE", "reason": "NONE"},
+        "rules": [{"id": "R", "priority": 1, "enabled": True, "text": text}],
+    }
+    session = make_session()
+    monkeypatch.setattr(engine, "COMPILE_WAIT_SECONDS", 0.01)
+
+    async def exercise():
+        session.compile_task = asyncio.create_task(SlowCompiler().compile_ruleset(ruleset))
+        session.requested_ruleset = ruleset
+        await activate_rules(session)
+
+    asyncio.run(exercise())
+    assert session.live_ruleset is ruleset
+    assert session.compiled_rules[0]["id"] == "R"
+    assert session.compiled_rules[0]["then"]["decision"] == "DECLINE"
+    assert session.compile_task is None

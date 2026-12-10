@@ -1,0 +1,653 @@
+[
+  {
+    "keyword": "event.type",
+    "phrases": [
+      "The event type, one of the event types above.",
+      "The rule refers to the event type, one of the event types above."
+    ]
+  },
+  {
+    "keyword": "event.amount",
+    "phrases": [
+      "The amount in whole Taka (money events).",
+      "The rule refers to the amount in whole Taka (money events)."
+    ]
+  },
+  {
+    "keyword": "event.account_id",
+    "phrases": [
+      "The customer’s own account at the bank (money events).",
+      "The rule refers to the customer’s own account at the bank (money events)."
+    ]
+  },
+  {
+    "keyword": "event.customer.id",
+    "phrases": [
+      "The customer.",
+      "The rule refers to the customer."
+    ]
+  },
+  {
+    "keyword": "event.customer.segment",
+    "phrases": [
+      "The customer’s segment: STUDENT, SALARIED, BUSINESS, ELDERLY, EXPAT_FAMILY or GENERAL.",
+      "The rule refers to the customer’s segment: STUDENT, SALARIED, BUSINESS, ELDERLY, EXPAT_FAMILY or GENERAL."
+    ]
+  },
+  {
+    "keyword": "event.customer.age_band",
+    "phrases": [
+      "The customer’s age band: 18-25, 26-35, 36-45, 46-59 or 60+.",
+      "The rule refers to the customer’s age band: 18-25, 26-35, 36-45, 46-59 or 60+."
+    ]
+  },
+  {
+    "keyword": "event.customer.account_age_days",
+    "phrases": [
+      "Days since the customer’s account was opened.",
+      "The rule refers to days since the customer’s account was opened."
+    ]
+  },
+  {
+    "keyword": "event.customer.last_active_days",
+    "phrases": [
+      "Days since the customer was last active before tonight.",
+      "The rule refers to days since the customer was last active before tonight."
+    ]
+  },
+  {
+    "keyword": "event.customer.avg_monthly_out",
+    "phrases": [
+      "The customer’s average monthly outgoing amount in Taka.",
+      "The rule refers to the customer’s average monthly outgoing amount in Taka."
+    ]
+  },
+  {
+    "keyword": "event.customer.home_geo",
+    "phrases": [
+      "The customer’s usual city or district.",
+      "The rule refers to the customer’s usual city or district."
+    ]
+  },
+  {
+    "keyword": "event.geo",
+    "phrases": [
+      "Where this event was made (transfer, MFS cash-out, login).",
+      "The rule refers to where this event was made (transfer, MFS cash-out, login)."
+    ]
+  },
+  {
+    "keyword": "event.device_id",
+    "phrases": [
+      "The device used (transfer, login, password reset).",
+      "The rule refers to the device used (transfer, login, password reset)."
+    ]
+  },
+  {
+    "keyword": "event.rail",
+    "phrases": [
+      "The transfer rail: NPSB, BEFTN, RTGS or INTERNAL.",
+      "The rule refers to the transfer rail: NPSB, BEFTN, RTGS or INTERNAL."
+    ]
+  },
+  {
+    "keyword": "event.memo",
+    "phrases": [
+      "Free text the customer wrote on a transfer or MFS cash-out; may be absent or null.",
+      "The rule refers to free text the customer wrote on a transfer or MFS cash-out; may be absent or null."
+    ]
+  },
+  {
+    "keyword": "event.counterparty.account_id",
+    "phrases": [
+      "The payee’s account (transfer).",
+      "The rule refers to the payee’s account (transfer)."
+    ]
+  },
+  {
+    "keyword": "event.counterparty.bank",
+    "phrases": [
+      "The payee’s bank (transfer).",
+      "The rule refers to the payee’s bank (transfer)."
+    ]
+  },
+  {
+    "keyword": "event.counterparty.name",
+    "phrases": [
+      "The payee’s name (transfer).",
+      "The rule refers to the payee’s name (transfer)."
+    ]
+  },
+  {
+    "keyword": "event.counterparty.first_seen",
+    "phrases": [
+      "The date this customer first paid this payee, or null if never (transfer).",
+      "The rule refers to the date this customer first paid this payee, or null if never (transfer)."
+    ]
+  },
+  {
+    "keyword": "event.agent_id",
+    "phrases": [
+      "The MFS agent who paid the cash out.",
+      "The rule refers to the MFS agent who paid the cash out."
+    ]
+  },
+  {
+    "keyword": "event.card_id",
+    "phrases": [
+      "The card used (card payment).",
+      "The rule refers to the card used (card payment)."
+    ]
+  },
+  {
+    "keyword": "event.merchant.id",
+    "phrases": [
+      "The merchant (card payment).",
+      "The rule refers to the merchant (card payment)."
+    ]
+  },
+  {
+    "keyword": "event.merchant.category",
+    "phrases": [
+      "What the merchant sells, e.g. GROCERY (card payment).",
+      "The rule refers to what the merchant sells, e.g. GROCERY (card payment)."
+    ]
+  },
+  {
+    "keyword": "event.merchant.country",
+    "phrases": [
+      "The merchant’s country, e.g. BD (card payment).",
+      "The rule refers to the merchant’s country, e.g. BD (card payment)."
+    ]
+  },
+  {
+    "keyword": "event.entry_mode",
+    "phrases": [
+      "How the card was used: ONLINE or POS.",
+      "The rule refers to how the card was used: ONLINE or POS."
+    ]
+  },
+  {
+    "keyword": "event.biller_category",
+    "phrases": [
+      "What kind of bill, e.g. ELECTRICITY (bill payment).",
+      "The rule refers to what kind of bill, e.g. ELECTRICITY (bill payment)."
+    ]
+  },
+  {
+    "keyword": "event.source",
+    "phrases": [
+      "Who paid the salary (salary credit).",
+      "The rule refers to who paid the salary (salary credit)."
+    ]
+  },
+  {
+    "keyword": "event.source_country",
+    "phrases": [
+      "Where the remittance came from (incoming remittance).",
+      "The rule refers to where the remittance came from (incoming remittance)."
+    ]
+  },
+  {
+    "keyword": "event.success",
+    "phrases": [
+      "Whether the login worked (login).",
+      "The rule refers to whether the login worked (login)."
+    ]
+  },
+  {
+    "keyword": "event.old_device_id",
+    "phrases": [
+      "The device before the change (device change).",
+      "The rule refers to the device before the change (device change)."
+    ]
+  },
+  {
+    "keyword": "event.new_device_id",
+    "phrases": [
+      "The device after the change (device change).",
+      "The rule refers to the device after the change (device change)."
+    ]
+  },
+  {
+    "keyword": "event.method",
+    "phrases": [
+      "How the password was reset, e.g. SMS_OTP or CALL_CENTER (password reset).",
+      "The rule refers to how the password was reset, e.g. SMS_OTP or CALL_CENTER (password reset)."
+    ]
+  },
+  {
+    "keyword": "event.beneficiary.account_id",
+    "phrases": [
+      "The account saved as a payee (beneficiary add).",
+      "The rule refers to the account saved as a payee (beneficiary add)."
+    ]
+  },
+  {
+    "keyword": "event.beneficiary.bank",
+    "phrases": [
+      "The saved payee’s bank (beneficiary add).",
+      "The rule refers to the saved payee’s bank (beneficiary add)."
+    ]
+  },
+  {
+    "keyword": "event.beneficiary.name",
+    "phrases": [
+      "The saved payee’s name (beneficiary add).",
+      "The rule refers to the saved payee’s name (beneficiary add)."
+    ]
+  },
+  {
+    "keyword": "event.ref_seq",
+    "phrases": [
+      "The seq of the earlier event the verdict is about (analyst verdict).",
+      "The rule refers to the seq of the earlier event the verdict is about (analyst verdict)."
+    ]
+  },
+  {
+    "keyword": "event.verdict",
+    "phrases": [
+      "FRAUD or LEGIT (analyst verdict).",
+      "The rule refers to fRAUD or LEGIT (analyst verdict)."
+    ]
+  },
+  {
+    "keyword": "account.balance",
+    "phrases": [
+      "What the customer could still spend from account_id just before this event. Money-out events only.",
+      "The rule refers to what the customer could still spend from account_id just before this event. Money-out events only."
+    ]
+  },
+  {
+    "keyword": "txn.hour",
+    "phrases": [
+      "The hour a clock in Dhaka showed when the event happened, 0–23. Money-out events only.",
+      "The rule refers to the hour a clock in Dhaka showed when the event happened, 0–23. Money-out events only."
+    ]
+  },
+  {
+    "keyword": "txn.geo_is_home",
+    "phrases": [
+      "Whether geo is exactly customer.home_geo. Money-out events that carry a geo; missing on the others.",
+      "The rule refers to whether geo is exactly customer.home_geo. Money-out events that carry a geo; missing on the others."
+    ]
+  },
+  {
+    "keyword": "txn.amount_pct_of_monthly_avg",
+    "phrases": [
+      "floor(amount × 100 / max(1, avg_monthly_out)). Money-out events only.",
+      "The rule refers to floor(amount × 100 / max(1, avg_monthly_out)). Money-out events only."
+    ]
+  },
+  {
+    "keyword": "counterparty.is_new",
+    "phrases": [
+      "Whether this is a transfer to a payee this customer has never paid before: first_seen is null. Transfers only; missing on every other event.",
+      "The rule refers to whether this is a transfer to a payee this customer has never paid before: first_seen is null. Transfers only; missing on every other event."
+    ]
+  },
+  {
+    "keyword": "counterparty.first_seen_days",
+    "phrases": [
+      "How many days ago, counted on a calendar in Dhaka, the customer first paid this payee. Missing if first_seen is null. Transfers only.",
+      "The rule refers to how many days ago, counted on a calendar in Dhaka, the customer first paid this payee. Missing if first_seen is null. Transfers only."
+    ]
+  },
+  {
+    "keyword": "counterparty.confirmed_fraud",
+    "phrases": [
+      "Whether the bank’s analysts have confirmed this payee as a fraudster (a FRAUD verdict on an earlier transfer to it). Transfers only.",
+      "The rule refers to whether the bank’s analysts have confirmed this payee as a fraudster (a FRAUD verdict on an earlier transfer to it). Transfers only."
+    ]
+  },
+  {
+    "keyword": "counterparty.mins_since_beneficiary_add",
+    "phrases": [
+      "Full minutes that had passed, when this event happened, since this customer last added this payee as a beneficiary (beneficiary.account_id equal to counterparty.account_id). Missing if never. Transfers only.",
+      "The rule refers to full minutes that had passed, when this event happened, since this customer last added this payee as a beneficiary (beneficiary.account_id equal to counterparty.account_id). Missing if never. Transfers only."
+    ]
+  },
+  {
+    "keyword": "f.agents_90m",
+    "phrases": [
+      "Number of different values of event.agent_id (values of different types differ) among the earlier MFS cash-outs (MFS_CASHOUT) of the same account (account_id), whose time is in the 90 minutes before this event (both ends of the window included). The current event also counts if it qualifies. 0 if none.",
+      "The rule refers to number of different values of event.agent_id (values of different types differ) among the earlier MFS cash-outs (MFS_CASHOUT) of the same account (account_id), whose time is in the 90 minutes before this event (both ends of the window included). The current event also counts if it qualifies. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.bills_20m",
+    "phrases": [
+      "Number of earlier bill payments (BILL_PAY) of the same account (account_id), whose time is in the 20 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier bill payments (BILL_PAY) of the same account (account_id), whose time is in the 20 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.card_30m",
+    "phrases": [
+      "Number of earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.card_cnt_5m",
+    "phrases": [
+      "Number of earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 5 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 5 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.card_count_10m",
+    "phrases": [
+      "Number of earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 10 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 10 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.card_max_120m",
+    "phrases": [
+      "Largest event.amount among the earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 120 minutes before this event (both ends of the window included). The current event also counts if it qualifies. Missing if none.",
+      "The rule refers to largest event.amount among the earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 120 minutes before this event (both ends of the window included). The current event also counts if it qualifies. Missing if none."
+    ]
+  },
+  {
+    "keyword": "f.card_max_30m",
+    "phrases": [
+      "Largest event.amount among the earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. Missing if none.",
+      "The rule refers to largest event.amount among the earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. Missing if none."
+    ]
+  },
+  {
+    "keyword": "f.card_txn_15m",
+    "phrases": [
+      "Number of earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 15 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier card payments (CARD_TXN) of the same card (card_id), whose time is in the 15 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.cash_count_60m",
+    "phrases": [
+      "Number of earlier MFS cash-outs (MFS_CASHOUT) of the same customer (customer.id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier MFS cash-outs (MFS_CASHOUT) of the same customer (customer.id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.cash_max_45m",
+    "phrases": [
+      "Largest event.amount among the earlier MFS cash-outs (MFS_CASHOUT) of the same account (account_id), whose time is in the 45 minutes before this event (both ends of the window included). The current event does not count. Missing if none.",
+      "The rule refers to largest event.amount among the earlier MFS cash-outs (MFS_CASHOUT) of the same account (account_id), whose time is in the 45 minutes before this event (both ends of the window included). The current event does not count. Missing if none."
+    ]
+  },
+  {
+    "keyword": "f.cashouts_10m",
+    "phrases": [
+      "Number of earlier MFS cash-outs (MFS_CASHOUT) of the same account (account_id), whose time is in the 10 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier MFS cash-outs (MFS_CASHOUT) of the same account (account_id), whose time is in the 10 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.cp_senders_30m",
+    "phrases": [
+      "Number of different values of event.account_id (values of different types differ) among the earlier transfers (TRANSFER) of the same payee account (counterparty.account_id), whose time is in the 30 minutes before this event (both ends of the window included). The current event also counts if it qualifies. 0 if none.",
+      "The rule refers to number of different values of event.account_id (values of different types differ) among the earlier transfers (TRANSFER) of the same payee account (counterparty.account_id), whose time is in the 30 minutes before this event (both ends of the window included). The current event also counts if it qualifies. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.cust_amt_60m",
+    "phrases": [
+      "Sum of event.amount over the earlier transfers or logins (TRANSFER, LOGIN) of the same customer (customer.id), whose time is in the 60 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none.",
+      "The rule refers to sum of event.amount over the earlier transfers or logins (TRANSFER, LOGIN) of the same customer (customer.id), whose time is in the 60 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.dev_big_60m",
+    "phrases": [
+      "Number of earlier transfers or MFS cash-outs (TRANSFER, MFS_CASHOUT) of the same device (device_id) whose event.amount is at least 10000, whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier transfers or MFS cash-outs (TRANSFER, MFS_CASHOUT) of the same device (device_id) whose event.amount is at least 10000, whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.dev_fail_30m",
+    "phrases": [
+      "Number of earlier logins (LOGIN) of the same device (device_id) whose event.success equals false, whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier logins (LOGIN) of the same device (device_id) whose event.success equals false, whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.dev_people_60m",
+    "phrases": [
+      "Number of different values of event.customer.id (values of different types differ) among the earlier logins or transfers (LOGIN, TRANSFER) of the same device (device_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of different values of event.customer.id (values of different types differ) among the earlier logins or transfers (LOGIN, TRANSFER) of the same device (device_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.devices_60m",
+    "phrases": [
+      "Number of different values of event.device_id (values of different types differ) among the earlier logins (LOGIN) of the same customer (customer.id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of different values of event.device_id (values of different types differ) among the earlier logins (LOGIN) of the same customer (customer.id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.failed_25m",
+    "phrases": [
+      "Number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 25 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 25 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.failed_logins_20m",
+    "phrases": [
+      "Number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 20 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 20, 30, 45 or 60; no other window is defined.",
+      "The rule refers to number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 20 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 20, 30, 45 or 60; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.failed_logins_30m",
+    "phrases": [
+      "Number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 20, 30, 45 or 60; no other window is defined.",
+      "The rule refers to number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 20, 30, 45 or 60; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.failed_logins_45m",
+    "phrases": [
+      "Number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 45 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 20, 30, 45 or 60; no other window is defined.",
+      "The rule refers to number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 45 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 20, 30, 45 or 60; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.failed_logins_60m",
+    "phrases": [
+      "Number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 20, 30, 45 or 60; no other window is defined.",
+      "The rule refers to number of earlier logins (LOGIN) of the same customer (customer.id) whose event.success equals false, whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 20, 30, 45 or 60; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.last_memo",
+    "phrases": [
+      "The event.memo of the latest earlier event among the transfers (TRANSFER) of the same account (account_id). Missing if there is none, or if that event has no event.memo.",
+      "The rule refers to the event.memo of the latest earlier event among the transfers (TRANSFER) of the same account (account_id). Missing if there is none, or if that event has no event.memo."
+    ]
+  },
+  {
+    "keyword": "f.last_out_memo",
+    "phrases": [
+      "The event.memo of the latest earlier event among the transfers or MFS cash-outs (TRANSFER, MFS_CASHOUT) of the same account (account_id). Missing if there is none, or if that event has no event.memo.",
+      "The rule refers to the event.memo of the latest earlier event among the transfers or MFS cash-outs (TRANSFER, MFS_CASHOUT) of the same account (account_id). Missing if there is none, or if that event has no event.memo."
+    ]
+  },
+  {
+    "keyword": "f.last_reset_method",
+    "phrases": [
+      "The event.method of the latest earlier event among the password resets (PASSWORD_RESET) of the same customer (customer.id). Missing if there is none, or if that event has no event.method.",
+      "The rule refers to the event.method of the latest earlier event among the password resets (PASSWORD_RESET) of the same customer (customer.id). Missing if there is none, or if that event has no event.method."
+    ]
+  },
+  {
+    "keyword": "f.mins_since_device_change",
+    "phrases": [
+      "Whole minutes, rounded down, from the latest earlier event among the device changes (DEVICE_CHANGE) of the same customer (customer.id) to this event. Missing if there is none.",
+      "The rule refers to whole minutes, rounded down, from the latest earlier event among the device changes (DEVICE_CHANGE) of the same customer (customer.id) to this event. Missing if there is none."
+    ]
+  },
+  {
+    "keyword": "f.mins_since_fail",
+    "phrases": [
+      "Whole minutes, rounded down, from the latest earlier event among the logins (LOGIN) of the same customer (customer.id) whose event.success equals false to this event. Missing if there is none.",
+      "The rule refers to whole minutes, rounded down, from the latest earlier event among the logins (LOGIN) of the same customer (customer.id) whose event.success equals false to this event. Missing if there is none."
+    ]
+  },
+  {
+    "keyword": "f.mins_since_login",
+    "phrases": [
+      "Whole minutes, rounded down, from the latest earlier event among the logins (LOGIN) of the same customer (customer.id) whose event.success equals true to this event. Missing if there is none.",
+      "The rule refers to whole minutes, rounded down, from the latest earlier event among the logins (LOGIN) of the same customer (customer.id) whose event.success equals true to this event. Missing if there is none."
+    ]
+  },
+  {
+    "keyword": "f.mins_since_out",
+    "phrases": [
+      "Whole minutes, rounded down, from the latest earlier event among the transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id) to this event. Missing if there is none.",
+      "The rule refers to whole minutes, rounded down, from the latest earlier event among the transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id) to this event. Missing if there is none."
+    ]
+  },
+  {
+    "keyword": "f.mins_since_reset",
+    "phrases": [
+      "Whole minutes, rounded down, from the latest earlier event among the password resets (PASSWORD_RESET) of the same customer (customer.id) to this event. Missing if there is none.",
+      "The rule refers to whole minutes, rounded down, from the latest earlier event among the password resets (PASSWORD_RESET) of the same customer (customer.id) to this event. Missing if there is none."
+    ]
+  },
+  {
+    "keyword": "f.mins_since_sim_swap",
+    "phrases": [
+      "Whole minutes, rounded down, from the latest earlier event among the SIM swaps (SIM_SWAP) of the same customer (customer.id) to this event. Missing if there is none.",
+      "The rule refers to whole minutes, rounded down, from the latest earlier event among the SIM swaps (SIM_SWAP) of the same customer (customer.id) to this event. Missing if there is none."
+    ]
+  },
+  {
+    "keyword": "f.new_device",
+    "phrases": [
+      "The event.new_device_id of the latest earlier event among the device changes (DEVICE_CHANGE) of the same customer (customer.id). Missing if there is none, or if that event has no event.new_device_id.",
+      "The rule refers to the event.new_device_id of the latest earlier event among the device changes (DEVICE_CHANGE) of the same customer (customer.id). Missing if there is none, or if that event has no event.new_device_id."
+    ]
+  },
+  {
+    "keyword": "f.out_cnt_60m",
+    "phrases": [
+      "Number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.out_count_10m",
+    "phrases": [
+      "Number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 10 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined.",
+      "The rule refers to number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 10 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.out_count_15m",
+    "phrases": [
+      "Number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 15 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined.",
+      "The rule refers to number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 15 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.out_count_20m",
+    "phrases": [
+      "Number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 20 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined.",
+      "The rule refers to number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 20 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.out_count_25m",
+    "phrases": [
+      "Number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 25 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined.",
+      "The rule refers to number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 25 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.out_count_30m",
+    "phrases": [
+      "Number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined.",
+      "The rule refers to number of earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 30 minutes before this event (both ends of the window included). The current event does not count. 0 if none. N is 10, 15, 20, 25 or 30; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.out_new_sum_90m",
+    "phrases": [
+      "Sum of event.amount over the earlier transfers (TRANSFER) of the same account (account_id) whose event.counterparty.first_seen is missing or null, whose time is in the 90 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none.",
+      "The rule refers to sum of event.amount over the earlier transfers (TRANSFER) of the same account (account_id) whose event.counterparty.first_seen is missing or null, whose time is in the 90 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.out_sum_30m_inc",
+    "phrases": [
+      "Sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 30 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event also counts if it qualifies. 0 if none.",
+      "The rule refers to sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 30 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event also counts if it qualifies. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.out_sum_15m",
+    "phrases": [
+      "Sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 15 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none. N is 15, 30, 60 or 90; no other window is defined.",
+      "The rule refers to sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 15 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none. N is 15, 30, 60 or 90; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.out_sum_30m",
+    "phrases": [
+      "Sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 30 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none. N is 15, 30, 60 or 90; no other window is defined.",
+      "The rule refers to sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 30 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none. N is 15, 30, 60 or 90; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.out_sum_60m",
+    "phrases": [
+      "Sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 60 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none. N is 15, 30, 60 or 90; no other window is defined.",
+      "The rule refers to sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 60 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none. N is 15, 30, 60 or 90; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.out_sum_90m",
+    "phrases": [
+      "Sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 90 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none. N is 15, 30, 60 or 90; no other window is defined.",
+      "The rule refers to sum of event.amount over the earlier transfers, MFS cash-outs, card payments or bill payments (TRANSFER, MFS_CASHOUT, CARD_TXN, BILL_PAY) of the same account (account_id), whose time is in the 90 minutes before this event (both ends of the window included); events without event.amount are skipped. The current event does not count. 0 if none. N is 15, 30, 60 or 90; no other window is defined."
+    ]
+  },
+  {
+    "keyword": "f.payers_60m",
+    "phrases": [
+      "Number of different values of event.account_id (values of different types differ) among the earlier transfers (TRANSFER) of the same payee account (counterparty.account_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of different values of event.account_id (values of different types differ) among the earlier transfers (TRANSFER) of the same payee account (counterparty.account_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.senders_15m",
+    "phrases": [
+      "Number of different values of event.account_id (values of different types differ) among the earlier transfers (TRANSFER) of the same payee account (counterparty.account_id), whose time is in the 15 minutes before this event (both ends of the window included). The current event also counts if it qualifies. 0 if none.",
+      "The rule refers to number of different values of event.account_id (values of different types differ) among the earlier transfers (TRANSFER) of the same payee account (counterparty.account_id), whose time is in the 15 minutes before this event (both ends of the window included). The current event also counts if it qualifies. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.senders_to_cp_60m",
+    "phrases": [
+      "Number of different values of event.account_id (values of different types differ) among the earlier transfers (TRANSFER) of the same payee account (counterparty.account_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event also counts if it qualifies. 0 if none.",
+      "The rule refers to number of different values of event.account_id (values of different types differ) among the earlier transfers (TRANSFER) of the same payee account (counterparty.account_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event also counts if it qualifies. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.small_card_10m",
+    "phrases": [
+      "Number of earlier card payments (CARD_TXN) of the same card (card_id) whose event.amount is at most 100, whose time is in the 10 minutes before this event (both ends of the window included). The current event does not count. 0 if none.",
+      "The rule refers to number of earlier card payments (CARD_TXN) of the same card (card_id) whose event.amount is at most 100, whose time is in the 10 minutes before this event (both ends of the window included). The current event does not count. 0 if none."
+    ]
+  },
+  {
+    "keyword": "f.tr_max_60m",
+    "phrases": [
+      "Largest event.amount among the earlier transfers (TRANSFER) of the same account (account_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. Missing if none.",
+      "The rule refers to largest event.amount among the earlier transfers (TRANSFER) of the same account (account_id), whose time is in the 60 minutes before this event (both ends of the window included). The current event does not count. Missing if none."
+    ]
+  }
+]
